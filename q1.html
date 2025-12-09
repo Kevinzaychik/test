@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[公告]关于撤销 一溜大下沿 吧主管理权限的说明 - 泗水吧 - 千度贴吧</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Sans Serif", Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #e8f0e8;
+            color: #333;
+            line-height: 1.6;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAKElEQVQ4jWNgYGD4T0cwwsLwMKP5QhIYJQwLQ8M0VhgaJYwShgUA6oYEBXh2BpUAAAAASUVORK5CYII=');
+        }
+        
+        .container {
+            width: 980px;
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ccc;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(to bottom, #2e8b57, #1e6b47);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #0a4d2e;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .bar-logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            border: 2px solid white;
+            border-radius: 4px;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .bar-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px #000;
+        }
+        
+        .logo-subtitle {
+            font-size: 14px;
+            margin-left: 10px;
+            opacity: 0.8;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) inset;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .search-container:focus-within {
+            background-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3) inset;
+        }
+        
+        .search-input {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            color: white;
+            width: 200px;
+            font-size: 14px;
+            outline: none;
+            border-radius: 16px 0 0 16px;
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-button {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 0 16px 16px 0;
+            cursor: pointer;
+            font-size: 14px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+        
+        .search-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .user-info {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            background-color: #fff;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2e8b57;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        /* 帖子详情样式 */
+        .post-detail {
+            padding: 20px;
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .post-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2e8b57;
+            margin-bottom: 15px;
+        }
+        
+        .post-content {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .post-author {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #2e8b57;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .author-info {
+            font-size: 14px;
+        }
+        
+        .author-name {
+            font-weight: bold;
+            color: #2e8b57;
+        }
+        
+        .post-time {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            padding: 5px 15px;
+            margin-left: 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .action-btn:hover {
+            background-color: #e5e5e5;
+        }
+        
+        .gift-btn {
+            background-color: #ffd700;
+            border-color: #ffc400;
+        }
+        
+        /* 评论区样式 */
+        .comments-section {
+            margin-top: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        
+        .comment {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #e5e5e5;
+        }
+        
+        .comment-avatar {
+            width: 30px;
+            height: 30px;
+            background-color: #3a9a66;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        .comment-content {
+            flex: 1;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .comment-author {
+            font-weight: bold;
+            color: #2e8b57;
+        }
+        
+        .comment-time {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .comment-text {
+            margin-bottom: 8px;
+        }
+        
+        .comment-reply {
+            color: #2e8b57;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .reply-form {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        
+        .reply-form textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+            margin-bottom: 10px;
+        }
+        
+        .reply-form button {
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .reply-form button:hover {
+            background-color: #1e6b47;
+        }
+        
+        /* 底部样式 */
+        footer {
+            background-color: #f8f8f8;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #e5e5e5;
+        }
+        
+        .main-content {
+            padding: 20px;
+        }
+        
+        .post-detail-container {
+            width: 100%;
+        }
+        
+        .highlight {
+            background-color: #f0fff0;
+            border-left: 3px solid #2e8b57;
+        }
+        
+        /* 隐藏用户头像的样式 */
+        .user-avatar, .comment-avatar, .author-avatar {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="sishuiba.html" style="text-decoration: none; color: inherit;">
+                <div class="logo-container">
+                    <div class="bar-logo">
+                        <img src="images/xishuitouxiang.jpg" alt="泗水吧头像">
+                    </div>
+                    <div>
+                        <div class="logo">泗水吧<span class="logo-subtitle">千度贴吧</span></div>
+                    </div>
+                </div>
+            </a>
+            <div class="header-right">
+                <div class="search-container">
+                    <input type="text" class="search-input" id="search-input" placeholder="搜索贴吧内容">
+                    <button class="search-button" id="search-button">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.7422 10.3439C12.5329 9.2673 13 7.9382 13 6.5C13 2.91015 10.0899 0 6.5 0C2.91015 0 0 2.91015 0 6.5C0 10.0899 2.91015 13 6.5 13C7.93858 13 9.26801 12.5327 10.3448 11.7415L10.3439 11.7422C10.3734 11.7822 10.4062 11.8204 10.4424 11.8566L14.2929 15.7071C14.6834 16.0976 15.3166 16.0976 15.7071 15.7071C16.0976 15.3166 16.0976 14.6834 15.7071 14.2929L11.8566 10.4424C11.8204 10.4062 11.7822 10.3734 11.7422 10.3439ZM12 6.5C12 9.53757 9.53757 12 6.5 12C3.46243 12 1 9.53757 1 6.5C1 3.46243 3.46243 1 6.5 1C9.53757 1 12 3.46243 12 6.5Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">张</div>
+                    <span>张特 (已登录)</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="post-detail-container">
+                <div class="post-detail">
+                    <div class="post-header">
+                        <div class="post-title">[公告]关于撤销 一溜大下沿 吧主管理权限的说明</div>
+                    </div>
+                    
+                    <div class="post-author">
+                        <div class="author-avatar">贴</div>
+                        <div class="author-info">
+                            <div class="author-name">贴吧吧主小管家</div>
+                            <div class="post-time">IP属地:北京 1楼 2024-05-17 10:11</div>
+                        </div>
+                    </div>
+                    
+                    <div class="post-content">
+                        <p>经核实吧主一溜大下沿未通过普通吧主考核。违反《千度贴吧吧主制度》第八章规定，无法在建设泗水吧内容上、言论导向上发挥应有的模范带头作用。故撤销其吧主管理权限。千度贴吧管理组</p>
+                    </div>
+                    
+                    <div class="post-actions">
+                    </div>
+                </div>
+                
+                <div class="comments-section">
+                    <div class="section-title">全部回复(6)</div>
+                    
+                    <div class="comment">
+                        <div class="comment-avatar">泗</div>
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <div class="comment-author">泗橙相识</div>
+                                <div class="comment-time">IP属地:云南 2楼 2024-05-23 20:37</div>
+                            </div>
+                            <div class="comment-text">卧槽 真的假的</div>
+                            <div class="comment-reply">回复</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comment highlight">
+                        <div class="comment-avatar">一</div>
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <div class="comment-author">一溜大下沿</div>
+                                <div class="comment-time">IP属地:云南 2024-5-24 08:16</div>
+                            </div>
+                            <div class="comment-text">你猜</div>
+                            <div class="comment-reply">回复</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comment">
+                        <div class="comment-avatar">爱</div>
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <div class="comment-author">爱超人不会飞ss</div>
+                                <div class="comment-time">IP属地:云南 3楼 2024-08-31 16:54</div>
+                            </div>
+                            <div class="comment-text">哈</div>
+                            <div class="comment-reply">回复</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comment">
+                        <div class="comment-avatar">李</div>
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <div class="comment-author">李二卖瓜</div>
+                                <div class="comment-time">IP属地:云南 4楼 2024-09-16 20:56</div>
+                            </div>
+                            <div class="comment-text"></div>
+                            <div class="comment-reply">回复</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comment">
+                        <div class="comment-avatar">琴</div>
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <div class="comment-author">琴心剑胆</div>
+                                <div class="comment-time">IP属地:云南 5楼 2025-05-11 20:55</div>
+                            </div>
+                            <div class="comment-text">下沿白搭了</div>
+                            <div class="comment-reply">回复</div>
+                        </div>
+                    </div>
+                    
+                    <div class="comment">
+                        <div class="comment-avatar">百</div>
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <div class="comment-author">千度网友d7c0562</div>
+                                <div class="comment-time">IP属地:云南 6楼 2025-09-21 19:37</div>
+                            </div>
+                            <div class="comment-text">有没有95年在西侧圣芙蕾雅集团方四上班的朋友啊，有留言，老朋友留言信息电话</div>
+                            <div class="comment-reply">回复</div>
+                        </div>
+                    </div>
+                    
+                    <div class="reply-form">
+                        <textarea id="reply-textarea" placeholder="发表你的回复..."></textarea>
+                        <button id="reply-button">发表回复</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>©2025 千度 贴吧协议 | 隐私政策 | 吧主制度 | 意见反馈 | 网络谣言警示</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取回复按钮和文本框
+            const replyButton = document.getElementById('reply-button');
+            const replyTextarea = document.getElementById('reply-textarea');
+            const commentsSection = document.querySelector('.comments-section');
+            const sectionTitle = document.querySelector('.section-title');
+            
+            // 为回复按钮添加点击事件
+            replyButton.addEventListener('click', function() {
+                const replyContent = replyTextarea.value.trim();
+                
+                if (replyContent === '') {
+                    alert('请输入回复内容！');
+                    return;
+                }
+                
+                // 创建新的回复元素
+                const newComment = document.createElement('div');
+                newComment.className = 'comment';
+                
+                // 获取当前时间
+                const now = new Date();
+                const year = now.getFullYear();
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                
+                // 计算新的楼层号
+                const currentComments = document.querySelectorAll('.comment');
+                const newFloor = currentComments.length + 1;
+                
+                // 设置新回复的HTML内容，日期固定为11月26日，IP为四川
+                newComment.innerHTML = `
+                    <div class="comment-avatar">张</div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <div class="comment-author">张特</div>
+                            <div class="comment-time">IP属地:四川 ${newFloor}楼 ${year}-11-26 ${hours}:${minutes}</div>
+                        </div>
+                        <div class="comment-text">${replyContent}</div>
+                        <div class="comment-reply">回复</div>
+                    </div>
+                `;
+                
+                // 在回复表单前插入新回复
+                const replyForm = document.querySelector('.reply-form');
+                commentsSection.insertBefore(newComment, replyForm);
+                
+                // 更新回复数量
+                const currentCount = parseInt(sectionTitle.textContent.match(/全部回复\((\d+)\)/)[1]);
+                sectionTitle.textContent = `全部回复(${currentCount + 1})`;
+                
+                // 清空回复框
+                replyTextarea.value = '';
+                
+                // 显示成功消息
+                alert('回复成功！');
+            });
+            
+            // 搜索功能
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.trim();
+                if (searchTerm) {
+                    // 跳转到searchba.html，并传递搜索关键词作为参数
+                    window.location.href = `searchba.html?q=${encodeURIComponent(searchTerm)}`;
+                } else {
+                    alert('请输入搜索内容！');
+                }
+            }
+            
+            // 搜索按钮点击事件
+            searchButton.addEventListener('click', performSearch);
+            
+            // 按回车键搜索
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密撕卡托尼克大学 | 学生论坛</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+        /* 顶部导航栏 */
+        .header {
+            background-color: #fff;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: baseline;
+        }
+        .logo-main {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.8rem;
+            margin-left: 0.5rem;
+            color: #333;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+        .nav a {
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        .nav a:hover {
+            color: #777;
+        }
+        /* 搜索框样式 */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 4px;
+            padding: 8px 12px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin-right: 2rem;
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 5px;
+            width: 180px;
+            font-size: 0.9rem;
+        }
+        .search-box i {
+            color: #777;
+        }
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        /* 版块面板 - 核心阴影效果在此实现 */
+        .forum-panel {
+            background-color: #fff;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            /* 通过叠加阴影创造高低层次感 */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04),
+                        0 4px 8px rgba(0,0,0,0.04),
+                        0 8px 16px rgba(0,0,0,0.04);
+        }
+        /* 不同层级的阴影，模拟高低差 */
+        .panel-level-1 { box-shadow: 0 2px 6px rgba(0,0,0,0.06), 0 6px 12px rgba(0,0,0,0.06), 0 12px 24px rgba(0,0,0,0.06); }
+        .panel-level-2 { box-shadow: 0 3px 8px rgba(0,0,0,0.07), 0 8px 16px rgba(0,0,0,0.07), 0 16px 32px rgba(0,0,0,0.07); }
+        .panel-level-3 { box-shadow: 0 4px 10px rgba(0,0,0,0.08), 0 10px 20px rgba(0,0,0,0.08), 0 20px 40px rgba(0,0,0,0.08); }
+
+        .forum-panel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08),
+                        0 8px 24px rgba(0,0,0,0.08),
+                        0 16px 40px rgba(0,0,0,0.08);
+        }
+        .panel-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .panel-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .panel-more {
+            font-size: 0.85rem;
+            color: #777;
+        }
+        .panel-body {
+            padding: 1.5rem;
+        }
+        /* 帖子列表 */
+        .post-list {
+            list-style: none;
+        }
+        .post-item {
+            display: flex;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .post-item:last-child {
+            border-bottom: none;
+        }
+        .post-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        .post-content {
+            flex-grow: 1;
+        }
+        .post-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+        .post-meta {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        .post-stats {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #888;
+            min-width: 100px;
+        }
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+            background-color: #fff;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+            margin-top: 3rem;
+        }
+        
+        /* 登录/注册弹窗 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .login-modal {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            max-width: 90%;
+            padding: 2rem;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .login-modal {
+            transform: translateY(0);
+        }
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+        .login-modal h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #888;
+        }
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        .remember-me input {
+            margin-right: 0.5rem;
+        }
+        .forgot-password {
+            color: #777;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .login-btn:hover {
+            background-color: #555;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .register-link a {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            .post-stats {
+                display: none;
+            }
+            .search-box {
+                margin-right: 0;
+            }
+            .search-box input {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            密撕卡托尼克大学<span class="logo-main">学生论坛</span>
+        </div>
+        <nav class="nav">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="搜索帖子、用户...">
+            </div>
+            <a href="#">首页</a>
+            <a href="#" class="require-login">版块</a>
+            <a href="#" class="require-login">热门</a>
+            <a href="#" id="login-link">登录/注册</a>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <!-- 学术讨论区 -->
+        <div class="forum-panel panel-level-1">
+            <div class="panel-header">
+                <h2 class="panel-title">学术讨论区</h2>
+                <a href="#" class="panel-more require-login">更多</a>
+            </div>
+            <div class="panel-body">
+                <ul class="post-list">
+                    <li class="post-item">
+                        <div class="post-icon">📚</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">【置顶】我校成功治愈癌症晚期一例。恭喜！</a>
+                            <div class="post-meta">作者: armitage · 发表于: 1个月前 · 最后回复: 1小时前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 24<br>浏览: 186
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">🔬</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">考古学系田野调查分享 - 2025年夏季</a>
+                            <div class="post-meta">作者: danforth · 发表于: 5小时前 · 最后回复: 10分钟前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 42<br>浏览: 312
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">🧪</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">化学系实验室安全守则修订版讨论</a>
+                            <div class="post-meta">作者: west · 发表于: 1天前 · 最后回复: 5小时前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 18<br>浏览: 156
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">📖</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">中世纪拉丁语文献翻译小组招募成员</a>
+                            <div class="post-meta">作者: blake · 发表于: 2天前 · 最后回复: 1天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 32<br>浏览: 278
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">🔍</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">关于阿卡姆地区民间传说的调查</a>
+                            <div class="post-meta">作者: pabodie · 发表于: 3天前 · 最后回复: 2天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 27<br>浏览: 301
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">📊</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">数学系高维几何研究小组阶段性成果展示</a>
+                            <div class="post-meta">作者: dyer · 发表于: 4天前 · 最后回复: 1天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 41<br>浏览: 389
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 校园生活 -->
+        <div class="forum-panel panel-level-2">
+            <div class="panel-header">
+                <h2 class="panel-title">校园生活</h2>
+                <a href="#" class="panel-more require-login">更多</a>
+            </div>
+            <div class="panel-body">
+                <ul class="post-list">
+                    <li class="post-item">
+                        <div class="post-icon">🏛️</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">奥恩图书馆圣诞假期期间开放时间调整通知</a>
+                            <div class="post-meta">作者: admin · 发表于: 1天前 · 最后回复: 5小时前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 15<br>浏览: 203
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">🍽️</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">关于食堂引入新供应商的意见征集</a>
+                            <div class="post-meta">作者: willet · 发表于: 2天前 · 最后回复: 3小时前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 67<br>浏览: 498
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">🏠</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">东区宿舍楼热水供应问题反馈与解决方案</a>
+                            <div class="post-meta">作者: gardner · 发表于: 3天前 · 最后回复: 2天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 38<br>浏览: 312
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">🎭</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">戏剧社秋季演出《黄衣之王》演员招募</a>
+                            <div class="post-meta">作者: castaigne · 发表于: 4天前 · 最后回复: 1天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 52<br>浏览: 421
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">🚌</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">校车时刻表秋季调整方案公示</a>
+                            <div class="post-meta">作者: transport · 发表于: 5天前 · 最后回复: 3天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 24<br>浏览: 287
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">📅</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">密大传统节日"星之智慧节"即将开幕</a>
+                            <div class="post-meta">作者: dewey · 发表于: 6天前 · 最后回复: 4天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 73<br>浏览: 598
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 热门话题 -->
+        <div class="forum-panel panel-level-3">
+            <div class="panel-header">
+                <h2 class="panel-title">热门话题</h2>
+                <a href="#" class="panel-more require-login">更多</a>
+            </div>
+            <div class="panel-body">
+                <ul class="post-list">
+                    <li class="post-item">
+                        <div class="post-icon">🌌</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">关于真菌"犹格斯"的传播假说</a>
+                            <div class="post-meta">作者: peaslee · 发表于: 3天前 · 最后回复: 2小时前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 89<br>浏览: 724
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">📜</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">【翻译协作】《玄君七章秘经》残章</a>
+                            <div class="post-meta">作者: curwen · 发表于: 5天前 · 最后回复: 1天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 124<br>浏览: 1103
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">🔮</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">【干货】密大图书馆禁书区访问权限申请流程详解</a>
+                            <div class="post-meta">作者: whateley · 发表于: 1周前 · 最后回复: 3天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 156<br>浏览: 1327
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">🌙</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">新月之夜天文观测活动报名开始</a>
+                            <div class="post-meta">作者: atwood · 发表于: 1周前 · 最后回复: 2天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 97<br>浏览: 845
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">🧿</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">关于印斯茅斯事件的民间记录与官方档案差异</a>
+                            <div class="post-meta">作者: marsh · 发表于: 2周前 · 最后回复: 4天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 203<br>浏览: 1876
+                        </div>
+                    </li>
+                    <li class="post-item">
+                        <div class="post-icon">⚗️</div>
+                        <div class="post-content">
+                            <a href="#" class="post-title">炼金术与午睡社团公开实验展示 - 贤者之石的制备</a>
+                            <div class="post-meta">作者: magnus · 发表于: 2周前 · 最后回复: 5天前</div>
+                        </div>
+                        <div class="post-stats">
+                            回复: 178<br>浏览: 1623
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2025 密撕卡托尼克大学学生论坛 - 保留所有权利（大概）</p>
+        <p>地址：马萨诸塞州阿卡姆镇</p>
+    </footer>
+    
+    <!-- 登录/注册弹窗 -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="login-modal">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h2>登录学生论坛</h2>
+            <form>
+                <div class="form-group">
+                    <label for="username">用户名/邮箱</label>
+                    <input type="text" id="username" placeholder="请输入用户名或邮箱">
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" placeholder="请输入密码">
+                </div>
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">记住我</label>
+                    </div>
+                    <a href="#" class="forgot-password" id="forgot-password">忘记密码?</a>
+                </div>
+                <button type="button" class="login-btn">登录</button>
+                <div class="register-link">
+                    还没有账号? <a href="#" id="register-link">立即注册</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 登录弹窗控制
+        const loginLink = document.getElementById('login-link');
+        const loginModal = document.getElementById('login-modal');
+        const closeModal = document.getElementById('close-modal');
+        const registerLink = document.getElementById('register-link');
+        const forgotPasswordLink = document.getElementById('forgot-password');
+        
+        loginLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginModal.classList.add('active');
+        });
+        
+        closeModal.addEventListener('click', function() {
+            loginModal.classList.remove('active');
+        });
+        
+        // 点击模态框外部关闭
+        loginModal.addEventListener('click', function(e) {
+            if (e.target === loginModal) {
+                loginModal.classList.remove('active');
+            }
+        });
+        
+        // 为需要登录的元素添加事件监听
+        const requireLoginElements = document.querySelectorAll('.require-login');
+        requireLoginElements.forEach(element => {
+            element.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('请先登录');
+            });
+        });
+        
+        // 注册链接点击事件
+        registerLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('请登录校园局域网后注册');
+        });
+        
+        // 忘记密码链接点击事件
+        forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('请联系管理员');
+        });
+
+        // 搜索框功能
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value.trim();
+                if (searchTerm) {
+                    window.location.href = `search.html?q=${encodeURIComponent(searchTerm)}`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

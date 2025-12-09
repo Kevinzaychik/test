@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索结果-学生论坛</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+        /* 顶部导航栏 */
+        .header {
+            background-color: #fff;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: baseline;
+        }
+        .logo-main {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.8rem;
+            margin-left: 0.5rem;
+            color: #333;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+        .nav a {
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        .nav a:hover {
+            color: #777;
+        }
+        /* 搜索框样式 */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 4px;
+            padding: 8px 12px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin-right: 2rem;
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 5px;
+            width: 180px;
+            font-size: 0.9rem;
+        }
+        .search-box i {
+            color: #777;
+        }
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+        /* 搜索信息区域 */
+        .search-info {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        .search-term {
+            font-weight: 600;
+            color: #333;
+        }
+        .result-count {
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        /* 搜索结果面板 */
+        .search-results {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04),
+                        0 4px 8px rgba(0,0,0,0.04),
+                        0 8px 16px rgba(0,0,0,0.04);
+            padding: 2rem;
+            min-height: 300px;
+        }
+        .no-results {
+            text-align: center;
+            padding: 3rem 0;
+            color: #777;
+        }
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+        .no-results p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        .no-results .search-term {
+            color: #333;
+        }
+        /* 结果列表 */
+        .result-list {
+            list-style: none;
+        }
+        .result-item {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        .result-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .result-title:hover {
+            color: #555;
+        }
+        .result-meta {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+        .result-excerpt {
+            color: #555;
+            line-height: 1.5;
+        }
+        .result-highlight {
+            background-color: #fff9c4;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+            background-color: #fff;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+            margin-top: 3rem;
+        }
+        
+        /* 登录/注册弹窗 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .login-modal {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            max-width: 90%;
+            padding: 2rem;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .login-modal {
+            transform: translateY(0);
+        }
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+        .login-modal h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #888;
+        }
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        .remember-me input {
+            margin-right: 0.5rem;
+        }
+        .forgot-password {
+            color: #777;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .login-btn:hover {
+            background-color: #555;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .register-link a {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            .search-box {
+                margin-right: 0;
+            }
+            .search-box input {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            <a href="luntan.html">密撕卡托尼克大学<span class="logo-main">学生论坛</span></a>
+        </div>
+        <nav class="nav">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="搜索帖子、用户...">
+            </div>
+            <a href="luntan.html">首页</a>
+            <a href="#" class="require-login">版块</a>
+            <a href="#" class="require-login">热门</a>
+            <a href="#" id="login-link">登录/注册</a>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <div class="search-info">
+            <h1>搜索结果</h1>
+            <div class="result-count">找到 <span id="result-count">0</span> 个相关结果</div>
+        </div>
+        
+        <div class="search-results">
+            <div id="results-container">
+                <!-- 搜索结果将在这里动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2025 密撕卡托尼克大学学生论坛 - 保留所有权利（大概）</p>
+        <p>地址：马萨诸塞州阿卡姆镇</p>
+    </footer>
+    
+    <!-- 登录/注册弹窗 -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="login-modal">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h2>登录学生论坛</h2>
+            <form>
+                <div class="form-group">
+                    <label for="username">用户名/邮箱</label>
+                    <input type="text" id="username" placeholder="请输入用户名或邮箱">
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" placeholder="请输入密码">
+                </div>
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">记住我</label>
+                    </div>
+                    <a href="#" class="forgot-password" id="forgot-password">忘记密码?</a>
+                </div>
+                <button type="button" class="login-btn">登录</button>
+                <div class="register-link">
+                    还没有账号? <a href="#" id="register-link">立即注册</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 模拟资料库数据
+        const database = [
+            {
+                title: "【置顶】我校成功治愈癌症晚期一例。恭喜！",
+                author: "armitage",
+                date: "1个月前",
+                section: "学术讨论区",
+                content: "我校医学院最近成功治愈了一例晚期癌症患者，采用了创新的基因编辑技术。这一突破性进展为癌症治疗开辟了新的可能性。",
+                link: "#"
+            },
+            {
+                title: "考古学系田野调查分享 - 2025年夏季",
+                author: "danforth",
+                date: "5小时前",
+                section: "学术讨论区",
+                content: "今年夏季考古学系的田野调查活动取得了丰硕成果，在阿卡姆地区发现了多处史前遗址，为我们了解该地区早期文明提供了重要线索。",
+                link: "#"
+            },
+            {
+                title: "化学系实验室安全守则修订版讨论",
+                author: "west",
+                date: "1天前",
+                section: "学术讨论区",
+                content: "化学系正在修订实验室安全守则，新版守则加强了对危险化学品的管理和使用规范，确保师生安全。",
+                link: "#"
+            },
+            {
+                title: "中世纪拉丁语文献翻译小组招募成员",
+                author: "blake",
+                date: "2天前",
+                section: "学术讨论区",
+                content: "中世纪拉丁语文献翻译小组正在招募新成员，欢迎对古代语言和文献研究感兴趣的同学加入。",
+                link: "#"
+            },
+            {
+                title: "奥恩图书馆圣诞假期期间开放时间调整通知",
+                author: "admin",
+                date: "1天前",
+                section: "校园生活",
+                content: "奥恩图书馆在圣诞假期期间的开放时间将有所调整，请各位同学注意查看新的开放时间表。",
+                link: "#"
+            },
+            {
+                title: "关于食堂引入新供应商的意见征集",
+                author: "willet",
+                date: "2天前",
+                section: "校园生活",
+                content: "学校计划引入新的食堂供应商，现向全校师生征集意见和建议，欢迎积极参与。",
+                link: "#"
+            },
+            {
+                title: "东区宿舍楼热水供应问题反馈与解决方案",
+                author: "gardner",
+                date: "3天前",
+                section: "校园生活",
+                content: "针对东区宿舍楼热水供应不稳定的问题，学校已经制定了解决方案，预计下周开始实施。",
+                link: "#"
+            },
+            {
+                title: "关于真菌'犹格斯'的传播假说",
+                author: "peaslee",
+                date: "3天前",
+                section: "热门话题",
+                content: "关于真菌'犹格斯'的传播机制，学术界提出了多种假说，本文对这些假说进行了系统梳理和比较分析。",
+                link: "#"
+            },
+            {
+                title: "【翻译协作】《玄君七章秘经》残章",
+                author: "curwen",
+                date: "5天前",
+                section: "热门话题",
+                content: "《玄君七章秘经》是一部神秘的古籍，现征集志愿者参与残章的翻译和整理工作。",
+                link: "#"
+            },
+            {
+                title: "【干货】密大图书馆禁书区访问权限申请流程详解",
+                author: "whateley",
+                date: "1周前",
+                section: "热门话题",
+                content: "密大图书馆禁书区收藏了大量珍贵但内容敏感的文献，本文详细介绍了申请访问权限的流程和注意事项。",
+                link: "#"
+            }
+        ];
+
+        // 获取URL参数
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // 高亮关键词
+        function highlightText(text, keyword) {
+            if (!keyword) return text;
+            const regex = new RegExp(`(${keyword})`, 'gi');
+            return text.replace(regex, '<span class="result-highlight">$1</span>');
+        }
+
+        // 搜索功能
+        function performSearch() {
+            const searchTerm = getQueryParam('q') || '';
+            const resultsContainer = document.getElementById('results-container');
+            const resultCountElement = document.getElementById('result-count');
+            
+            // 设置搜索框值
+            document.getElementById('search-input').value = searchTerm;
+            
+            if (!searchTerm.trim()) {
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <p>请输入搜索关键词</p>
+                    </div>
+                `;
+                resultCountElement.textContent = '0';
+                return;
+            }
+            
+            // 执行搜索
+            const results = database.filter(item => {
+                return item.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                       item.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                       item.author.toLowerCase().includes(searchTerm.toLowerCase());
+            });
+            
+            // 显示结果
+            if (results.length > 0) {
+                let resultsHTML = '<ul class="result-list">';
+                
+                results.forEach(item => {
+                    resultsHTML += `
+                        <li class="result-item">
+                            <a href="${item.link}" class="result-title">${highlightText(item.title, searchTerm)}</a>
+                            <div class="result-meta">${item.section} · 作者: ${item.author} · ${item.date}</div>
+                            <div class="result-excerpt">${highlightText(item.content, searchTerm)}</div>
+                        </li>
+                    `;
+                });
+                
+                resultsHTML += '</ul>';
+                resultsContainer.innerHTML = resultsHTML;
+                resultCountElement.textContent = results.length;
+            } else {
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <p>抱歉，没有找到与 "<span class="search-term">${searchTerm}</span>" 相关的结果。</p>
+                        <p>请尝试使用其他关键词或检查拼写是否正确。</p>
+                    </div>
+                `;
+                resultCountElement.textContent = '0';
+            }
+        }
+
+        // 页面加载完成后执行搜索
+        document.addEventListener('DOMContentLoaded', function() {
+            performSearch();
+            
+            // 搜索框回车事件
+            document.getElementById('search-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const searchTerm = this.value.trim();
+                    if (searchTerm) {
+                        window.location.href = `search.html?q=${encodeURIComponent(searchTerm)}`;
+                    }
+                }
+            });
+            
+            // 登录弹窗控制
+            const loginLink = document.getElementById('login-link');
+            const loginModal = document.getElementById('login-modal');
+            const closeModal = document.getElementById('close-modal');
+            const registerLink = document.getElementById('register-link');
+            const forgotPasswordLink = document.getElementById('forgot-password');
+            
+            loginLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginModal.classList.add('active');
+            });
+            
+            closeModal.addEventListener('click', function() {
+                loginModal.classList.remove('active');
+            });
+            
+            // 点击模态框外部关闭
+            loginModal.addEventListener('click', function(e) {
+                if (e.target === loginModal) {
+                    loginModal.classList.remove('active');
+                }
+            });
+            
+            // 为需要登录的元素添加事件监听
+            const requireLoginElements = document.querySelectorAll('.require-login');
+            requireLoginElements.forEach(element => {
+                element.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('请先登录');
+                });
+            });
+            
+            // 注册链接点击事件
+            registerLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('请登录校园局域网后注册');
+            });
+            
+            // 忘记密码链接点击事件
+            forgotPasswordLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('请联系管理员');
+            });
+        });
+    </script>
+</body>
+</html>

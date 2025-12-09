@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泗水地方水文地质与生态共融研究社区共建会</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, #2c5530 0%, #3e7c3e 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #c1e1c1;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: #c1e1c1;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #c1e1c1;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* 主内容区 */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin-bottom: 50px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #3e7c3e;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid #3e7c3e;
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            border-color: white;
+        }
+        
+        /* 部分样式 */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2c5530;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #3e7c3e;
+        }
+        
+        /* 关于我们 */
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            color: #2c5530;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* 研究领域 */
+        .research-areas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .research-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .research-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .research-icon {
+            font-size: 2.5rem;
+            color: #3e7c3e;
+            margin-bottom: 20px;
+        }
+        
+        .research-card h3 {
+            color: #2c5530;
+            margin-bottom: 15px;
+        }
+        
+        /* 隐藏线索 */
+        .hidden-clue {
+            color: #2c5530;
+            background-color: #f0f7f0;
+            border-left: 4px solid #3e7c3e;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            display: none; /* 初始隐藏，通过特定交互显示 */
+        }
+        
+        .clue-trigger {
+            cursor: pointer;
+            color: #3e7c3e;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+        
+        /* 活动时间线 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #3e7c3e;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-date {
+            font-weight: 600;
+            color: #3e7c3e;
+        }
+        
+        /* 加入表单 */
+        .join-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c5530;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #3e7c3e;
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #3e7c3e;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: #2c5530;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #2c5530;
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #c1e1c1;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #c1e1c1;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+        }
+        
+        /* 隐藏的邪教线索样式 */
+        .easter-egg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(46, 85, 48, 0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .easter-egg:hover {
+            transform: scale(1.1);
+            background-color: rgba(46, 85, 48, 1);
+        }
+        
+        .secret-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .secret-content {
+            background-color: #1a1a1a;
+            color: #c1e1c1;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            border: 1px solid #3e7c3e;
+        }
+        
+        .secret-content h3 {
+            color: #c1e1c1;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .secret-content p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: #c1e1c1;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .clue-highlight {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-water"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>泗水地方水文地质与生态共融研究社区共建会</h1>
+                    <p>探索自然奥秘，共建和谐家园</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#about">关于我们</a></li>
+                    <li><a href="#research">研究领域</a></li>
+                    <li><a href="#activities">活动动态</a></li>
+                    <li><a href="#join">加入我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主横幅 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>探寻泗水之秘，共筑生态家园</h2>
+            <p>我们是由本地热心居民、学者和自然爱好者组成的非营利性研究团体，致力于探索泗水地区独特的水文地质现象，研究生态与社区的和谐共生之道。</p>
+            <a href="#join" class="cta-button">立即加入我们</a>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>关于我们</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>我们的使命与愿景</h3>
+                    <p>泗水地方水文地质与生态共融研究社区共建会成立于2018年，是由一群对家乡山水怀有深厚感情的有识之士发起的民间研究组织。</p>
+                    <p>我们专注于研究泗水地区独特的水文地质特征，特别是<span class="clue-trigger" onclick="showClue('clue1')">趋源泉</span>及其周边水系的水质变化、地质构造与生态系统之间的相互影响。通过科学监测与社区参与，我们旨在实现人与自然环境的和谐共融。</p>
+                    <p>近年来，我们注意到一些<span class="clue-trigger" onclick="showClue('clue2')">特殊的自然现象</span>在泗水地区逐渐显现，这激发了我们更深入探索的决心。我们相信，理解这些现象对于保护我们的家园至关重要。</p>
+                    
+                    <div id="clue1" class="hidden-clue">
+                        <p><i class="fas fa-leaf"></i> 趋源泉水质检测显示异常矿物质含量，某些指标与常规泉水显著不同。当地老人称之为"母亲之泪"，传说具有特殊功效。</p>
+                    </div>
+                    
+                    <div id="clue2" class="hidden-clue">
+                        <p><i class="fas fa-leaf"></i> 研究报告#SY-2023-08记录：趋源泉周边植被呈现异常生长态势，部分植物组织检测到未知有机化合物，作用机制不明。</p>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80" alt="泗水自然景观">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 研究领域 -->
+    <section class="section" id="research">
+        <div class="container">
+            <div class="section-title">
+                <h2>研究领域</h2>
+            </div>
+            <div class="research-areas">
+                <div class="research-card">
+                    <div class="research-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>水文地质研究</h3>
+                    <p>系统监测泗水地区地下水文动态，分析趋源泉等特殊水源的地质成因与水质特征，探索其与区域生态系统的关联。</p>
+                    <p class="clue-trigger" onclick="showClue('clue3')" style="margin-top:15px; font-size:0.9em; color:#3e7c3e; cursor:pointer;"><i class="fas fa-search"></i> 查看最新发现</p>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>生态共融研究</h3>
+                    <p>研究人类活动与自然环境的相互作用，探索可持续发展模式，推动社区参与生态保护与修复。</p>
+                </div>
+                
+                <div class="research-card">
+                    <div class="research-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>社区共建实践</h3>
+                    <p>组织社区居民参与环境监测、生态保护活动，收集传统生态知识，促进代际对话与地方认同。</p>
+                    <p class="clue-trigger" onclick="showClue('clue4')" style="margin-top:15px; font-size:0.9em; color:#3e7c3e; cursor:pointer;"><i class="fas fa-search"></i> 了解社区反馈</p>
+                </div>
+            </div>
+            
+            <div id="clue3" class="hidden-clue">
+                <p><i class="fas fa-flask"></i> 2024年第三季度检测报告摘要：趋源泉样本中发现微量未知有机化合物，暂定名"SY-α因子"。初步实验显示其对植物生长有显著促进作用，但对哺乳动物的长期影响尚待研究。</p>
+            </div>
+            
+            <div id="clue4" class="hidden-clue">
+                <p><i class="fas fa-comment-dots"></i> 社区访谈记录#CT-2024-11：多位居民反映饮用趋源泉周边水源后睡眠质量改善，少数人报告"异常清晰的梦境"，内容多与水、洞穴或母性形象相关。需要进一步研究心理效应。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 活动动态 -->
+    <section class="section" id="activities">
+        <div class="container">
+            <div class="section-title">
+                <h2>活动动态</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024年11月</div>
+                        <h3>趋源泉冬季水质监测</h3>
+                        <p>组织会员对趋源泉及其周边水系进行系统性水质采样与检测，记录冬季水文特征变化。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024年10月</div>
+                        <h3>社区生态知识工作坊</h3>
+                        <p>邀请本地长者分享传统生态知识，探讨<span class="clue-trigger" onclick="showClue('clue5')">"泗水地脉"传说</span>与现代地质学的关联。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024年9月</div>
+                        <h3>泗源山植被考察</h3>
+                        <p>深入泗源山区域，记录特殊植被分布，采集样本进行实验室分析，发现多种稀有植物品种。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2024年8月</div>
+                        <h3>会员交流分享会</h3>
+                        <p>定期会员聚会，分享研究心得与<span class="clue-trigger" onclick="showClue('clue6')">个人体验</span>，探讨生态共融的实践路径。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="clue5" class="hidden-clue">
+                <p><i class="fas fa-book"></i> 传说记载：泗水地下有"母脉"，流经之处土地肥沃，生灵旺盛。趋源泉被认为是母脉的"眼睛"，其水流具有连接万物的特性。当地有谚语："饮母脉之水，得大地之气"。</p>
+            </div>
+            
+            <div id="clue6" class="hidden-clue">
+                <p><i class="fas fa-user-friends"></i> 分享会记录片段：部分长期接触趋源泉水样的会员报告"感官提升"与"深层连接感"，有人提及"梦境指引"现象。会内鼓励记录这些主观体验作为研究资料。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 加入我们 -->
+    <section class="section" id="join">
+        <div class="container">
+            <div class="section-title">
+                <h2>加入我们</h2>
+            </div>
+            <div class="join-form">
+                <p style="margin-bottom: 25px; text-align: center;">如果您对泗水的水文地质与生态研究感兴趣，欢迎填写以下申请表加入我们的社区。</p>
+                
+                <form id="membershipForm">
+                    <div class="form-group">
+                        <label for="name">姓名 *</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact">联系方式 *</label>
+                        <input type="text" id="contact" class="form-control" required placeholder="电话/微信/邮箱">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">居住区域 *</label>
+                        <input type="text" id="location" class="form-control" required placeholder="例如：泗水镇城东/老镇区/周边乡村">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interest">您对以下哪个研究领域最感兴趣？ *</label>
+                        <select id="interest" class="form-control" required>
+                            <option value="">请选择</option>
+                            <option value="hydrology">水文地质监测</option>
+                            <option value="ecology">生态共融研究</option>
+                            <option value="community">社区共建实践</option>
+                            <option value="all">全部感兴趣</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">请简要说明您加入本会的原因或相关经历 *</label>
+                        <textarea id="experience" class="form-control" required placeholder="例如：对趋源泉现象感兴趣/有相关专业背景/希望为社区生态保护贡献力量..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="verification">验证问题：泗水镇内，金泉桥、老镇中心牌坊、西门粮站旧址，三点连线中心是哪里？ *</label>
+                        <input type="text" id="verification" class="form-control" required placeholder="请填写答案" oninput="checkVerification(this)">
+                        <small style="color:#666; display:block; margin-top:5px;">此题用于确认申请者为泗水本地居民或对本地有基本了解</small>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">提交申请</button>
+                </form>
+                
+                <div id="formMessage" style="margin-top: 20px; text-align: center; display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contact@suiyuanresearch.org</li>
+                        <li><i class="fas fa-phone"></i> 暂不提供电话，请通过邮件联系</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 云南省泗水镇文化路78号</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#about">关于我们</a></li>
+                        <li><a href="#research">研究领域</a></li>
+                        <li><a href="#activities">活动动态</a></li>
+                        <li><a href="#join">加入我们</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>友情链接</h3>
+                    <ul>
+                        <li><a href="#" onclick="return false;">泗水地方志办公室</a></li>
+                        <li><a href="#" onclick="return false;">云南省地质学会</a></li>
+                        <li><a href="#" onclick="showSecretModal()" style="color:#c1e1c1;"><i class="fas fa-user-secret"></i> 内部入口 (仅限会员)</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2018-2025 泗水地方水文地质与生态共融研究社区共建会 版权所有</p>
+                <p style="margin-top: 5px; font-size: 0.8em;">本网站内容仅供研究交流使用，部分信息涉及内部研究数据，请勿外传</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 隐藏的彩蛋按钮 -->
+    <div class="easter-egg" onclick="showSecretModal()">
+        <i class="fas fa-eye"></i>
+    </div>
+
+    <!-- 秘密模态框 -->
+    <div class="secret-modal" id="secretModal">
+        <div class="secret-content">
+            <span class="close-modal" onclick="closeSecretModal()">&times;</span>
+            <h3><i class="fas fa-user-secret"></i> 内部通知</h3>
+            <p>仅限<span class="clue-highlight">受标记者</span>与核心成员查阅。</p>
+            <p>近期观察到<span class="clue-highlight">"母亲"的活性显著增强</span>，趋源泉流量增加37%，SY-α因子浓度上升至危险阈值。建议全体成员：</p>
+            <ul style="margin-left:20px; margin-bottom:20px;">
+                <li>避免单独前往泗源山核心区</li>
+                <li>记录所有异常梦境与身体变化</li>
+                <li>新成员须通过三级净化仪式方可接触核心样本</li>
+                <li><span class="clue-highlight">朔月之夜集会</span>改在旧河床东段举行，口令更新为"地母苏生"</li>
+            </ul>
+            <p>注意：外部调查人员（疑似寻找<span class="clue-highlight">徐姓研究员</span>）正在活跃，所有成员保持警惕，勿泄露<span class="clue-highlight">圣所</span>位置。</p>
+            <p style="text-align:center; margin-top:25px; font-size:0.9em;">消息等级：<span class="clue-highlight">绝密</span> • 阅后即焚</p>
+        </div>
+    </div>
+
+    <script>
+        // 显示隐藏线索
+        function showClue(clueId) {
+            const clueElement = document.getElementById(clueId);
+            if (clueElement) {
+                // 隐藏所有线索
+                const allClues = document.querySelectorAll('.hidden-clue');
+                allClues.forEach(clue => {
+                    clue.style.display = 'none';
+                });
+                
+                // 显示选中的线索
+                clueElement.style.display = 'block';
+                
+                // 5秒后自动隐藏
+                setTimeout(() => {
+                    clueElement.style.display = 'none';
+                }, 8000);
+            }
+        }
+        
+        // 验证问题检查
+        function checkVerification(input) {
+            const answer = input.value.trim().toLowerCase();
+            const correctAnswers = ["人民礼堂", "泗水镇人民礼堂", "人民礼堂"];
+            
+            if (correctAnswers.includes(answer)) {
+                input.style.borderColor = "#3e7c3e";
+                input.style.backgroundColor = "#f0f7f0";
+            } else {
+                input.style.borderColor = "#ddd";
+                input.style.backgroundColor = "";
+            }
+        }
+        
+        // 表单提交处理
+        document.getElementById('membershipForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const verificationAnswer = document.getElementById('verification').value.trim();
+            const correctAnswers = ["人民礼堂", "泗水镇人民礼堂"];
+            
+            if (!correctAnswers.includes(verificationAnswer)) {
+                document.getElementById('formMessage').innerHTML = '<p style="color:#e74c3c;">验证问题回答错误，请确认您对泗水本地有基本了解后再提交申请。</p>';
+                document.getElementById('formMessage').style.display = 'block';
+                return;
+            }
+            
+            // 模拟提交成功
+            document.getElementById('formMessage').innerHTML = '<p style="color:#3e7c3c;">感谢您的申请！我们将在3个工作日内通过您提供的联系方式与您联系。请保持通讯畅通。</p>';
+            document.getElementById('formMessage').style.display = 'block';
+            
+            // 清空表单
+            document.getElementById('membershipForm').reset();
+            
+            // 滚动到消息位置
+            document.getElementById('formMessage').scrollIntoView({behavior: 'smooth'});
+        });
+        
+        // 显示秘密模态框
+        function showSecretModal() {
+            document.getElementById('secretModal').style.display = 'flex';
+        }
+        
+        // 关闭秘密模态框
+        function closeSecretModal() {
+            document.getElementById('secretModal').style.display = 'none';
+        }
+        
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('secretModal');
+            if (event.target === modal) {
+                closeSecretModal();
+            }
+        };
+        
+        // 页面加载完成后显示初始线索
+        window.onload = function() {
+            // 显示第一个线索作为示例
+            setTimeout(() => {
+                showClue('clue1');
+            }, 3000);
+        };
+        
+        // 平滑滚动到锚点
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
